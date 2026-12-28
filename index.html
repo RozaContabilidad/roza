@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffdfe">
+  <title>Roza - Contabilidad | Software contable para estudios en Perú</title>
+  <meta name="description" content="Software contable para Perú con PCGE 2026 y NIIF 18. Importa del SIRE de SUNAT y genera asientos por lote. Sin cargos por empresa ni usuario. Prueba 15 días gratis.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:locale" content="es_PE">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Roza">
+  <meta property="og:title" content="Roza - Contabilidad | Software contable para estudios en Perú">
+  <meta property="og:description" content="Software contable para Perú con PCGE 2026 y NIIF 18. Importa del SIRE de SUNAT y genera asientos por lote. Sin cargos por empresa ni usuario. Prueba 15 días gratis.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Roza - Contabilidad | Software contable para estudios en Perú">
+  <meta name="twitter:description" content="Software contable para Perú con PCGE 2026 y NIIF 18. Importa del SIRE de SUNAT y genera asientos por lote. Sin cargos por empresa ni usuario. Prueba 15 días gratis.">
+  <!-- URLs públicas generadas al empaquetar con scripts/web-roza.mjs -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Roza - Contabilidad",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Windows 10, Windows 11",
+    "inLanguage": "es-PE",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Roza"
+    },
+    "description": "Software contable para Perú con PCGE 2026 y NIIF 18. Importa del SIRE de SUNAT y genera asientos por lote. Sin cargos por empresa ni usuario. Prueba 15 días gratis.",
+    "featureList": [
+      "Plan Contable General Empresarial (PCGE 2026)",
+      "Presentación de estados financieros bajo NIIF 18 por empresa y ejercicio",
+      "Importación de compras y ventas del SIRE de SUNAT",
+      "Asientos contables por lote",
+      "Asientos de destino automáticos",
+      "Cuentas por cobrar y pagar",
+      "Cuatro paletas, modo claro y oscuro, navegación moderna y clásica",
+      "Personalización de reportes en Excel y PDF",
+      "Libros y estados financieros",
+      "Respaldos cifrados por empresa"
+    ],
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Suscripción mensual por servidor",
+        "price": 59,
+        "priceCurrency": "PEN",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": 59,
+          "priceCurrency": "PEN",
+          "billingDuration": "P1M"
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "Suscripción anual por servidor",
+        "price": 590,
+        "priceCurrency": "PEN",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": 590,
+          "priceCurrency": "PEN",
+          "billingDuration": "P1Y"
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="public/roza.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="public/capturas/manual-inicio.webp">
+  <noscript><style>
+    .theme,.menu,.preview-select,.tabs,.chooser,.filters,.entry-toggle,button[data-slide]:not(.app-window,.screen){display:none!important}
+    @media(max-width:940px){
+      .bar nav{display:none}
+      .bar .download{margin-left:auto}
+    }
+    .copy article[hidden]{display:block!important}
+  </style></noscript>
+  <script>
+    try {
+      if (localStorage.getItem('roza-web-tema') === 'oscuro') document.documentElement.dataset.theme = 'oscuro'
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="public/geist.css">
+  <link rel="stylesheet" href="contable.css">
+  <script src="contable.js" defer></script>
+</head>
+<body id="inicio">
+  <a class="skip" href="#funciones">Saltar a las funciones</a>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="windows" viewBox="0 0 20 20"><path fill="currentColor" stroke="none" d="M1 1h8.2v8.2H1zM10.8 1H19v8.2h-8.2zM1 10.8h8.2V19H1zM10.8 10.8H19V19h-8.2z"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.5 5v6c0 5 3 8.5 8.5 11 5.5-2.5 8.5-6 8.5-11V5zM8 12l3 3 5-6"/></symbol>
+    <symbol id="star" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M16 0C18 12 20 14 32 16 20 18 18 20 16 32 14 20 12 18 0 16 12 14 14 12 16 0Z"/></symbol>
+  </svg>
+  <a class="update-link" href="#actualizaciones">
+    <span class="update-badge">Nuevo</span>
+    <span><span class="update-intro">Roza ya incluye el </span><strong>PCGE 2026</strong> y la <strong>NIIF 18</strong></span>
+    <span class="update-action">Ver detalles</span>
+    <svg aria-hidden="true"><use href="#arrow"/></svg>
+  </a>
+  <header>
+    <div class="bar wrap">
+      <a class="brand" href="#inicio" aria-label="Roza, inicio"><img src="public/roza.svg" width="33" height="33" alt="">Roza</a>
+      <nav aria-label="Principal">
+        <button class="menu" aria-label="Menú de navegación" aria-expanded="false" aria-controls="links"><svg aria-hidden="true"><use href="#menu"/></svg></button>
+        <div id="links">
+          <a href="#funciones">Funciones</a>
+          <a href="#galeria">Galería</a>
+          <a href="#temas">Temas</a>
+          <a href="#precios">Precios</a>
+          <a href="#roza">¿Qué es Roza?</a>
+          <a href="#preguntas">Preguntas</a>
+          <a href="manual.html">Manual de uso <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+      </nav>
+      <button class="theme" aria-label="Modo nocturno" role="switch" aria-checked="false"><svg aria-hidden="true"><use href="#sun"/></svg><svg aria-hidden="true"><use href="#moon"/></svg></button>
+      <a class="btn download" href="#descarga">Descargar <svg aria-hidden="true"><use href="#down"/></svg></a>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="principal">
+      <div class="hero-inner wrap">
+        <div class="intro">
+          <div class="badge"><i aria-hidden="true"></i>Roza - Contabilidad <span>Beta</span></div>
+          <h1 id="principal">Software contable<br><em>para tu estudio.</em></h1>
+          <p>Importa compras y ventas del SIRE de SUNAT, genera asientos por lote y gestiona todas tus empresas con una sola suscripción.</p>
+          <div class="actions">
+            <a class="btn primary" href="#descarga"><svg aria-hidden="true"><use href="#windows"/></svg>Probar gratis 15 días</a>
+            <button class="btn outline" data-slide="inicio"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="m10 8.5 5.5 3.5-5.5 3.5Z" fill="currentColor" stroke-width="1"/></svg>Ver recorrido</button>
+          </div>
+          <div class="compatibility">Windows 10 y 11 de 64 bits <span>·</span> <a href="#precios">Ver precios <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+        </div>
+        <div class="preview">
+          <div class="grid-art" aria-hidden="true"></div>
+          <button class="app-window" data-slide="inicio" aria-label="Ampliar la pantalla de inicio de Roza - Contabilidad">
+            <img src="public/capturas/manual-inicio.webp" width="1750" height="1100" fetchpriority="high"
+                 alt="Inicio de Roza - Contabilidad en Windows con los comprobantes y gráficos del mes de una empresa de ejemplo">
+            <span class="expand-hint" aria-hidden="true"><svg><use href="#expand"/></svg>Ampliar</span>
+          </button>
+          <div class="preview-select" role="group" aria-label="Pantallas de Roza - Contabilidad">
+            <button data-preview="inicio" aria-label="Inicio" aria-pressed="true"></button>
+            <button data-preview="documentos" aria-label="Documentos tributarios" aria-pressed="false"></button>
+            <button data-preview="graficos" aria-label="Gráficos" aria-pressed="false"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pillars wrap" aria-labelledby="ventajas">
+      <h2 class="sr-only" id="ventajas">Ventajas de Roza - Contabilidad para estudios contables en Perú</h2>
+      <article>
+        <svg class="spot" aria-hidden="true" viewBox="0 0 120 96">
+          <ellipse cx="57" cy="51" rx="55" ry="18" transform="rotate(-24 57 51)" stroke-width=".8"/>
+          <g transform="rotate(-10 54 48)">
+            <rect x="32" y="19" width="44" height="60" rx="5" fill="currentColor"/>
+            <rect x="37" y="15" width="44" height="60" rx="5" fill="var(--card)"/>
+            <path d="M46 26h23M46 34h16M46 42h23M46 60h9"/>
+          </g>
+          <path d="M84 25 57 56h15l-5 26 29-36H81Z" fill="var(--blush)"/>
+          <use href="#star" x="7" y="16" width="16" height="16"/>
+          <circle cx="105" cy="62" r="4" fill="var(--blush)"/>
+        </svg>
+        <div class="kicker">Productividad</div>
+        <h3>Menos registros manuales.<br>Más tiempo para analizar.</h3>
+        <p>Importa tus propuestas del SIRE y aplica reglas para generar varios asientos a la vez.</p>
+        <a href="#funciones">Ver funciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </article>
+      <article>
+        <svg class="spot" aria-hidden="true" viewBox="0 0 120 96">
+          <ellipse cx="60" cy="68" rx="53" ry="13" transform="rotate(-8 60 68)" stroke-width=".8"/>
+          <path fill="var(--card)" d="M22 75V56h17v19z"/>
+          <path fill="currentColor" d="M47 75V45h17v30z"/>
+          <path fill="var(--blush)" d="M72 75V32h17v43z"/>
+          <path d="m18 46 28-19 11 5 30-21m-14 1 14-1-4 13" stroke-width="3"/>
+          <use href="#star" x="96" y="32" width="18" height="18"/>
+          <circle cx="23" cy="18" r="4" fill="var(--blush)"/>
+        </svg>
+        <div class="kicker">Crecimiento</div>
+        <h3>Tu estudio crece.<br>Tu precio no.</h3>
+        <p>Agrega empresas y usuarios en el mismo servidor sin pagar más por cada RUC o integrante del equipo.</p>
+        <a href="#precios">Ver precios <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </article>
+      <article>
+        <svg class="spot" aria-hidden="true" viewBox="0 0 120 96">
+          <ellipse cx="60" cy="51" rx="54" ry="17" transform="rotate(22 60 51)" stroke-width=".8"/>
+          <path fill="currentColor" d="M56 13Q41 24 25 25v21q0 23 31 39 31-16 31-39V25Q71 24 56 13Z"/>
+          <path fill="var(--blush)" d="M61 10Q46 21 30 22v21q0 23 31 39 31-16 31-39V22Q76 21 61 10Z"/>
+          <path d="M52 42v-6a9 9 0 0 1 18 0v6" stroke-width="3"/>
+          <rect x="46" y="41" width="30" height="22" rx="4" fill="var(--card)"/>
+          <circle cx="61" cy="50" r="2" fill="currentColor"/><path d="M61 52v4"/>
+          <use href="#star" x="6" y="56" width="19" height="19"/>
+          <circle cx="104" cy="27" r="4" fill="var(--blush)"/>
+        </svg>
+        <div class="kicker">Confianza</div>
+        <h3>Tu información<br>siempre es tuya.</h3>
+        <p>Si dejas de renovar, puedes seguir consultando tus registros, generar reportes y exportar tus datos.</p>
+        <a href="#acceso">Cómo funciona la consulta <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </article>
+    </section>
+
+    <section id="funciones" class="features section">
+      <div class="center">
+        <div class="label">Funciones</div>
+        <h2>Del comprobante <em>al cierre.</em></h2>
+      </div>
+      <div class="split">
+        <div class="copy">
+          <div class="tabs" role="group" aria-label="Explorar funciones">
+            <button aria-pressed="true" aria-controls="asientos-por-lote">SIRE</button>
+            <button aria-pressed="false" aria-controls="destinos">Destinos</button>
+            <button aria-pressed="false" aria-controls="cuentas-por-cobrar">Cartera</button>
+            <button aria-pressed="false" aria-controls="libros">Reportes</button>
+          </div>
+          <article id="asientos-por-lote">
+            <h3>124 compras.<br>Solo 12 por revisar.</h3>
+            <p>Importa las propuestas de compras y ventas desde SUNAT o carga un archivo TXT o ZIP. Roza detecta duplicados y separa los comprobantes que siguen sin asiento.</p>
+            <p>En este ejemplo, 112 compras ya están contabilizadas. Aplica una plantilla a las 12 pendientes y revisa las partidas antes de confirmar hasta 1.000 documentos por lote.</p>
+            <button class="btn primary" data-slide="lote">Ver cómo generar un lote <svg><use href="#arrow"/></svg></button>
+          </article>
+          <article id="destinos" hidden>
+            <h3>Asientos de destino automáticos.</h3>
+            <p>Configura el reparto por cuenta y centro de costo. Genera el destino al contabilizar cada compra o consolida los movimientos al final del mes.</p>
+            <p>Prueba la regla de la cuenta 6011. El costo pasa a existencias y se mantienen el IGV y la deuda con el proveedor.</p>
+            <a href="manual.html#destinos" class="btn primary">Configurar destinos <svg><use href="#arrow"/></svg></a>
+          </article>
+          <article id="cuentas-por-cobrar" hidden>
+            <h3>¿A quién toca cobrar hoy?</h3>
+            <p>Consulta el saldo por cliente o proveedor y revisa los pagos aplicados a cada documento.</p>
+            <p>Usa los filtros del ejemplo para ver las facturas vencidas al 30 de septiembre y las que vencen en los próximos siete días.</p>
+            <button class="btn primary" data-slide="cartera">Explorar la cartera <svg><use href="#arrow"/></svg></button>
+          </article>
+          <article id="libros" hidden>
+            <h3>Del balance al asiento original.</h3>
+            <p>Cuando un cliente te pregunte por un saldo, abre el importe en el balance, revisa la cuenta en el Mayor y encuentra el asiento que lo explica.</p>
+            <p>Exporta los reportes en Excel o PDF para compartirlos con tu cliente.</p>
+            <button class="btn primary" data-slide="reportes">Ver los reportes <svg><use href="#arrow"/></svg></button>
+          </article>
+        </div>
+        <div class="stage" aria-label="Datos de ejemplo">
+          <div class="example" data-for="asientos-por-lote">
+            <div class="sample-head">Compras · RCE <span>Septiembre 2026</span></div>
+            <div class="numbers"><div>Compras<b>124</b></div><div>Con asiento<b>112</b></div><div>Pendientes<b>12</b></div></div>
+            <div class="progress"></div>
+            <p>12 asientos listos para revisar</p>
+            <div class="sample-head">Total del lote <b>S/ 20,562.68</b></div>
+          </div>
+          <div class="example" data-for="destinos" hidden>
+            
+            <div class="sample-head" id="compra-title">Compra de mercadería <span>Ejemplo</span></div>
+            <table aria-labelledby="compra-title">
+              <thead><tr><th scope="col">Cuenta</th><th scope="col">Debe</th><th scope="col">Haber</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">6011 Mercaderías</th><td>19,045.81</td><td></td></tr>
+                <tr><th scope="row">40111 IGV</th><td>3,428.25</td><td></td></tr>
+                <tr><th scope="row">4212 Proveedores</th><td></td><td>22,474.06</td></tr>
+              </tbody>
+              <tbody id="destino-filas" hidden>
+                <tr><th scope="row">20111 Mercaderías</th><td>19,045.81</td><td></td></tr>
+                <tr><th scope="row">6111 Variación</th><td></td><td>19,045.81</td></tr>
+              </tbody>
+              <tfoot aria-live="polite" aria-atomic="true"><tr><th scope="row">Total</th><td>22,474.06</td><td>22,474.06</td></tr></tfoot>
+            </table>
+            <button class="entry-toggle" aria-controls="destino-filas" aria-expanded="false">Generar asiento de destino</button>
+          </div>
+          <div class="example" data-for="cuentas-por-cobrar" hidden>
+            <div class="sample-head">Por cobrar <span>30 sep 2026</span></div>
+            <div class="filters" role="group" aria-label="Filtrar facturas del ejemplo">
+              <button aria-pressed="true" aria-controls="vencidas">Vencidas</button>
+              <button aria-pressed="false" aria-controls="proximas">Próximos 7 días</button>
+            </div>
+            <div aria-live="polite">
+              <div id="vencidas">
+                <strong>S/ 7,080.00</strong>
+                <ul>
+                  <li><span>Comercial Alborada<small>14 días de atraso</small></span>S/ 3,540.00</li>
+                  <li><span>Textiles del Valle<small>6 días de atraso</small></span>S/ 2,360.00</li>
+                  <li><span>Logística Costa Sur<small>2 días de atraso</small></span>S/ 1,180.00</li>
+                </ul>
+              </div>
+              <div id="proximas" hidden>
+                <strong>S/ 8,850.00</strong>
+                <ul>
+                  <li><span>Suministros Norte<small>Vence el 2 de octubre</small></span>S/ 4,130.00</li>
+                  <li><span>Distribuidora Sol<small>Vence el 5 de octubre</small></span>S/ 1,770.00</li>
+                  <li><span>Oficina Central<small>Vence el 7 de octubre</small></span>S/ 2,950.00</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="example" data-for="libros" hidden>
+            <div class="sample-head">Libros y estados <span>Septiembre 2026</span></div>
+            <ul><li>Libro Diario <b>486 comprobantes</b></li><li>Libro Mayor <b>Por cuenta</b></li><li>Balance de comprobación <b>Por período</b></li></ul>
+            <button class="entry-toggle" data-slide="reportes">Abrir el Libro Diario</button>
+          </div>
+        </div>
+      </div>
+      <div id="actualizaciones" class="updates">
+        <div class="label">Actualizaciones contables incluidas</div>
+        <div class="extras">
+          <article>
+            <h3>PCGE 2026</h3>
+            <p>Elige el nuevo Plan Contable General Empresarial al crear una empresa o actualiza el plan de una existente. Roza incluye 1.628 códigos y te permite revisar las equivalencias y los saldos antes de confirmar el cambio.</p>
+          </article>
+          <article>
+            <h3>NIIF 18</h3>
+            <p>Configura la presentación de los estados financieros por empresa y ejercicio. Revisa la clasificación de ingresos y gastos, compara las cifras con el año anterior y prepara las notas y la conciliación con la NIC 1.</p>
+          </article>
+        </div>
+        <details>
+          <summary>¿Desde cuándo se aplican el PCGE 2026 y la NIIF 18?</summary>
+          <p>En Roza puedes elegir el plan de cuentas y el marco de presentación por separado. Las dos opciones ya están disponibles.</p>
+          <p>El <a href="https://busquedas.elperuano.pe/dispositivo/NL/2550786-1">PCGE 2026</a> entra en vigencia el 1 de enero de 2028 para las entidades comprendidas en la resolución. Pueden aplicarlo en ejercicios anteriores según sus políticas contables.</p>
+          <p>La <a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-18-presentation-and-disclosure-in-financial-statements/">NIIF 18</a> se aplica a los periodos anuales que comiencen a partir del 1 de enero de 2027 para las entidades que usan las NIIF completas. Se permite su aplicación anticipada.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="gallery section" id="galeria">
+      <div class="center">
+        <div class="label">Galería</div>
+        <h2>Así se ve <em>Roza - Contabilidad</em></h2>
+        <p>Explora la aplicación para Windows con datos de ejemplo.</p>
+      </div>
+      <div class="chooser" role="group" aria-label="Vistas de la aplicación">
+        <button aria-pressed="false" data-image="inicio">Inicio</button>
+        <button aria-pressed="true" data-image="documentos">SIRE</button>
+        <button aria-pressed="false" data-image="comprobantes">Comprobantes</button>
+        <button aria-pressed="false" data-image="graficos">Gráficos</button>
+        <button aria-pressed="false" data-image="reportes">Reportes</button>
+      </div>
+      <button class="screen" data-slide="documentos" aria-label="Ampliar documentos tributarios">
+        <img src="public/capturas/manual-documentos.webp" width="1750" height="1100" loading="lazy" alt="Documentos tributarios en Roza - Contabilidad">
+        <svg><use href="#expand"/></svg>
+      </button>
+      <div class="extras">
+        <article>
+          <h3>Reportes a tu medida</h3>
+          <p>Personaliza tus archivos de Excel y PDF. Elige los colores, compacta las filas y decide si quieres incluir la fecha, la hora y el nombre de quien generó el reporte.</p>
+          <button data-slide="exportar">Ver ejemplo del Libro Diario <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </article>
+        <article><h3>Respaldos por empresa</h3><p>Programa copias diarias cifradas y verifica su contenido. Recupera un RUC desde la copia general sin reemplazar las demás empresas.</p><button data-slide="respaldos">Ver los respaldos <svg><use href="#arrow"/></svg></button></article>
+      </div>
+      <details id="comparativa">
+        <summary>¿Qué cambia con Roza - Contabilidad?</summary>
+        <div class="chooser" id="tecnologia" role="group" aria-label="Comparativa">
+          <button aria-pressed="true" aria-controls="practica">Trabajo contable</button>
+          <button aria-pressed="false" aria-controls="tecnica">Detalles técnicos</button>
+        </div>
+        <table>
+          <thead><tr><th scope="col">Aspecto</th><th scope="col">Proceso tradicional</th><th scope="col">Roza - Contabilidad</th></tr></thead>
+          <tbody id="practica">
+            <tr><th scope="row">Registro de compras</th><td>Transcribes cada factura o preparas una hoja de cálculo.</td><td>Importas la propuesta del SIRE y revisas documentos nuevos, duplicados y observaciones.</td></tr>
+            <tr><th scope="row">Asientos repetitivos</th><td>Repites cuentas e importes comprobante por comprobante.</td><td>Asignas plantillas por tipo, serie, RUC o IGV. Revisas el lote y confirmas los asientos juntos.</td></tr>
+            <tr><th scope="row">Asientos de destino</th><td>Calculas los repartos y registras el cargo y el abono a mano.</td><td>Configuras porcentajes por cuenta y centro de costo. Eliges entre generar el destino por asiento o consolidarlo por mes. <a href="#destinos">Probar el ejemplo</a></td></tr>
+            <tr><th scope="row">Cierre del mes</th><td>Cruzas hojas de cálculo para buscar diferencias de IGV.</td><td>Comparas el registro definitivo de SUNAT con los importes contabilizados y abres cada diferencia.</td></tr>
+            <tr><th scope="row">Consultas del cliente</th><td>Abres informes separados para explicar un saldo.</td><td>Pasas del estado financiero a la cuenta y al comprobante que explica el importe.</td></tr>
+          </tbody>
+          <tbody id="tecnica" hidden>
+            <tr><th scope="row">Base de datos</th><td>Tablas DBF distribuidas en carpetas por empresa y ejercicio.</td><td><strong>PostgreSQL</strong> en el equipo servidor. Los puestos consultan la misma base a través de la red local.</td></tr>
+            <tr><th scope="row">Arquitectura</th><td>Formularios de escritorio ligados a la lectura y escritura de archivos.</td><td><strong>Tauri 2 y Rust</strong> gestionan las operaciones de escritorio. React y TypeScript dan forma a la interfaz con filtros y gráficos interactivos.</td></tr>
+            <tr><th scope="row">Integridad de los lotes</th><td>La carga registro por registro puede dejar filas pendientes tras un error.</td><td>El servidor valida versiones y duplicados. Si falla una fila, la transacción se cancela completa.</td></tr>
+            <tr><th scope="row">Acceso del equipo</th><td>El acceso puede depender de quién tiene permisos sobre las carpetas.</td><td>Cuentas individuales con roles de administrador, jefe y asistente. Asignas empresas a cada asistente.</td></tr>
+            <tr><th scope="row">Recuperación</th><td>Copias las carpetas a mano y verificas qué archivos corresponden a cada ejercicio.</td><td>Respaldos cifrados y programables en formato <strong>.roza</strong>, con verificación y restauración por RUC o servidor.</td></tr>
+          </tbody>
+        </table>
+        <p>El proceso tradicional ilustra un flujo basado en archivos locales y tareas manuales. Las funciones varían según el sistema.</p>
+      </details>
+    </section>
+
+    <section id="temas" class="appearance section" aria-labelledby="themes-title">
+      <div class="styles">
+        <div class="label">Temas y personalización</div>
+        <h2 id="themes-title">Roza, <em>a tu gusto.</em></h2>
+        <p>Elige los colores de tu espacio de trabajo. Cada puesto puede tener su propio tema, seguir el modo de Windows y usar la navegación de Roza Moderno o Roza Clásico.</p>
+        <fieldset class="swatches">
+          <legend>Paleta de colores</legend>
+          <label class="burgundy"><input type="radio" name="paleta" value="burdeos" checked><span>Burdeos</span></label>
+          <label class="wine"><input type="radio" name="paleta" value="vino"><span>Vino</span></label>
+          <label class="sea"><input type="radio" name="paleta" value="marino"><span>Azul marino</span></label>
+          <label class="night"><input type="radio" name="paleta" value="noche"><span>Azul noche</span></label>
+        </fieldset>
+        <fieldset class="sample-mode">
+          <legend class="sr-only">Modo de la vista previa</legend>
+          <label><input type="radio" name="modo" value="claro" checked><span><svg aria-hidden="true"><use href="#sun"/></svg>Claro</span></label>
+          <label><input type="radio" name="modo" value="oscuro"><span><svg aria-hidden="true"><use href="#moon"/></svg>Oscuro</span></label>
+        </fieldset>
+        <button class="text-link" data-slide="tema">Ver ajustes de apariencia <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+      <div class="sample-stage" aria-hidden="true">
+        <div class="sample-app">
+          <div class="sample-top">
+            <span class="sample-logo"></span>Roza
+            <span>Septiembre 2026</span><b>LR</b>
+          </div>
+          <div class="sample-body">
+            <div class="sample-nav">
+              <span><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3z"/></svg>Inicio</span>
+              <span><svg viewBox="0 0 24 24"><path d="M4 19V9m7 10V4m7 15v-7"/></svg>Gráficos</span>
+              <span><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h3"/></svg>Reportes</span>
+              <span><svg viewBox="0 0 24 24"><path d="M6 3h14v18H6zM3 7h5m-5 5h5m-5 5h5"/></svg>Asientos</span>
+            </div>
+            <div class="sample-content">
+              <strong>Inicio</strong>
+              <div class="sample-banner">Grupo Andino S.A.C.</div>
+              <div class="sample-totals">
+                <div>Comprobantes<strong>486</strong></div>
+                <div>Terceros<strong>162</strong></div>
+              </div>
+              <div class="sample-chart">
+                Debe por día
+                <svg viewBox="0 0 240 48" preserveAspectRatio="none">
+                  <path d="M6 48V33m12 15V20m12 28V39m12 9V15m12 33V27m12 21V32m12 16V7m12 41V22m12 26V14m12 34V30m12 18V9m12 39V21m12 27V37m12 11V17m12 31V26m12 22V13m12 35V34m12 14V4m12 44V22m12 26V16"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="precios" class="pricing section" aria-labelledby="plan-title">
+      <div class="center">
+        <div class="label">Precios</div>
+        <h2 id="plan-title">Un solo plan <em>para todo tu estudio.</em></h2>
+        <p>Elige cada cuánto pagar. Las funciones son las mismas.</p>
+      </div>
+      <div class="plan">
+        <div class="includes">
+          <h3>Roza - Contabilidad</h3>
+          <p>Una licencia por servidor.</p>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Empresas y usuarios ilimitados por licencia</li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>PCGE 2026 y presentación bajo NIIF 18</li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Importación del SIRE y asientos por lote</li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Libros, reportes y exportación a Excel y PDF</li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Respaldos cifrados y programables</li>
+          </ul>
+          <a href="#acceso"><svg aria-hidden="true"><use href="#shield"/></svg>Acceso de solo lectura si dejas de renovar <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="billing">
+          <fieldset>
+            <legend class="sr-only">Frecuencia de pago</legend>
+            <label><input type="radio" name="periodo" value="mes" checked><span>Mensual</span></label>
+            <label><input type="radio" name="periodo" value="anual"><span>Anual <small>2 meses gratis</small></span></label>
+          </fieldset>
+          <div aria-live="polite" aria-atomic="true">
+            <div class="monthly">
+              <p class="amount"><strong>S/ 59</strong> al mes</p>
+              <p>Elige el pago anual y ahorra S/ 118 al año.</p>
+            </div>
+            <div class="annual">
+              <p class="amount"><strong>S/ 590</strong> al año</p>
+              <p>Equivale a S/ 49.17 al mes. Ahorras S/ 118 al año.</p>
+            </div>
+          </div>
+          <a class="btn primary" href="#descarga">Probar gratis 15 días <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <small>Precios referenciales durante la beta.</small>
+        </div>
+      </div>
+    </section>
+
+    <section id="roza" class="about wrap">
+      <div class="about-copy">
+        <div class="label">¿Qué es Roza?</div>
+        <h2>Tecnología que <em>simplifica.</em></h2>
+        <p>En Roza creamos herramientas para contadores y empresas del Perú. Queremos que dediques menos horas a transcribir documentos y tengas más tiempo para entender los resultados de cada negocio.</p>
+        <p>Nuestro primer producto es <strong>Roza - Contabilidad</strong>. Con él puedes llevar varias empresas desde una sola computadora o trabajar con tu equipo en la red de la oficina. Tú eliges dónde guardar la información y quién puede acceder a cada empresa.</p>
+        <p>Queremos conectar la contabilidad con otras tareas del negocio, desde la facturación hasta el control de inventarios.</p>
+        <details id="futuro">
+          <summary>En nuestros planes</summary>
+          <p>Estamos evaluando la descarga automática de XML, inventario y kardex, cierre y apertura anual, conciliación bancaria, más estados financieros y versiones para macOS, Android e iOS. Estas mejoras aún no tienen fecha de lanzamiento.</p>
+        </details>
+      </div>
+      <div class="emblem" aria-hidden="true"><img src="public/roza.svg" alt=""></div>
+    </section>
+
+    <section id="preguntas" class="faq section">
+      <div><div class="label">Preguntas frecuentes</div><h2>Antes de <em>empezar.</em></h2>
+        <a href="manual.html"><svg><use href="#book"/></svg> Consultar el manual de uso <svg><use href="#out"/></svg></a>
+      </div>
+      <div>
+        <details><summary>¿Cómo funciona la prueba gratuita?</summary><p>Instala la beta en Windows y abre «Mi licencia» en el equipo principal. Los 15 días empiezan cuando confirmas la prueba. Instalar el programa o iniciar sesión no consume días.</p></details>
+        <details><summary>¿Cómo se calcula el precio de la licencia?</summary><p>Cada servidor necesita una suscripción. Puedes sumar empresas y usuarios al mismo servidor sin cargos adicionales. Si trabajas en una sola computadora, esa computadora es tu servidor. La cantidad de personas que pueden trabajar a la vez depende de tu equipo y tu red.</p></details>
+        <details id="acceso"><summary>¿Qué pasa con mis datos si dejo de pagar?</summary><p>Los datos permanecen en tu servidor. Cuando la licencia pasa a solo lectura, puedes consultar registros, generar reportes y exportar información con los permisos de tu cuenta. Para seguir accediendo, conserva la instalación y su base de datos. Necesitarás renovar para registrar, modificar, importar o restaurar datos.</p></details>
+        <details><summary>¿Necesito internet para trabajar?</summary><p>Roza se instala en Windows y guarda los datos en el equipo que elijas como servidor. Puedes trabajar en la red local mientras ese equipo y su sesión estén activos. Las consultas en línea a SUNAT requieren internet. También puedes cargar propuestas desde archivos TXT o ZIP.</p></details>
+        <details><summary>¿Puedo llevar varias empresas con mi equipo?</summary><p>Sí. Cada integrante entra con su cuenta y puede cambiar de empresa y período. Si administras el estudio, puedes asignar los RUC de cada asistente para que solo vea las empresas que atiende.</p></details>
+        <details><summary>¿Cómo personalizo mi puesto de trabajo?</summary><p>En Configuración → Apariencia puedes elegir una paleta y ajustar por separado las barras lateral y superior. Roza Moderno agrupa las secciones e incluye un buscador. Roza Clásico conserva el menú tradicional. <a href="manual.html#bienvenida">Ver los pasos en el manual</a>.</p></details>
+        <details><summary>¿Roza presenta mis registros ante SUNAT?</summary><p>Importar una propuesta o generar asientos en Roza no modifica los registros de SUNAT. Puedes revisar el comparativo y preparar el preliminar. La presentación se realiza por separado.</p></details>
+        <details><summary>¿Qué necesito para instalar la beta?</summary><p>Una computadora con Windows 10 u 11 de 64 bits. El instalador puede requerir internet para descargar WebView2. La beta aún no tiene firma de editor de Windows. Consulta las novedades y los requisitos en la <a href="https://roza-actualizaciones.pages.dev/">página de descarga</a>.</p></details>
+      </div>
+    </section>
+
+    <section id="descarga" class="closing center">
+      <div class="badge"><i></i>Roza - Contabilidad <span>Beta</span></div>
+      <h2>Menos registros manuales.<br><em>Más tiempo para analizar.</em></h2>
+      <p>Prueba Roza - Contabilidad gratis durante 15 días.<br>Disponible para Windows 10 y 11 de 64 bits.</p>
+      <a class="btn" href="https://roza-actualizaciones.pages.dev/"><svg><use href="#windows"/></svg>Descargar para Windows <svg><use href="#out"/></svg></a>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#inicio" aria-label="Roza, inicio"><img src="public/roza.svg" width="33" height="33" alt="">Roza</a>
+    <a href="#funciones">Funciones</a>
+    <a href="#temas">Temas</a>
+    <a href="#precios">Precios</a>
+    <a href="#roza">¿Qué es Roza?</a>
+    <a href="manual.html">Manual de uso</a>
+    <a href="#inicio">Volver arriba ↑</a>
+  </footer>
+
+  <dialog id="tour" aria-labelledby="slide-title">
+    <div class="toolbar">
+      <h3 id="slide-title"></h3>
+      <button id="mode" aria-pressed="false">Modo oscuro</button>
+      <button id="zoom" aria-pressed="false" aria-label="Ampliar imagen"><svg><use href="#expand"/></svg></button>
+      <button id="close-tour" aria-label="Cerrar recorrido"><svg><use href="#close"/></svg></button>
+    </div>
+    <div class="viewport" tabindex="0"><img alt=""></div>
+    <div class="caption">
+      <button id="prev" aria-label="Anterior"><svg><use href="#arrow"/></svg></button>
+      <div aria-live="polite"><small></small><p></p></div>
+      <button id="next" aria-label="Siguiente"><svg><use href="#arrow"/></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>
